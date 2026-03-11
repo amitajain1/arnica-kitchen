@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Enquiry - Interior CRM</title>
+	<link rel="stylesheet" href="css/enquiry.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>🏠 Interior CRM - New Enquiry</h1>
+        <a href="dashboard.html" class="back-btn">← Back to Dashboard</a>
+    </div>
+
+    <div class="container">
+        <div class="form-card">
+            <h2 class="form-title">Client Enquiry Details</h2>
+
+            <form id="enquiryForm">
+                <div class="grid">
+                    
+                    <div class="form-group">
+                        <label>Client Name *</label>
+                        <input type="text" placeholder="Enter client name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" placeholder="Enter phone number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="Enter email">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Project Type *</label>
+                        <select required>
+                            <option value="">Select Project Type</option>
+                            <option>Full Home Interior</option>
+                            <option>Modular Kitchen</option>
+                            <option>Wardrobe</option>
+                            <option>Office Interior</option>
+                            <option>Renovation</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Budget Range</label>
+                        <select>
+                            <option>Below ₹2 Lakhs</option>
+                            <option>₹2 - ₹5 Lakhs</option>
+                            <option>₹5 - ₹10 Lakhs</option>
+                            <option>Above ₹10 Lakhs</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Lead Source</label>
+                        <select>
+                            <option>Instagram</option>
+                            <option>Reference</option>
+                            <option>Website</option>
+                            <option>Walk-in</option>
+                            <option>Facebook</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Site Address *</label>
+                        <textarea placeholder="Enter project site address" required></textarea>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Requirement Details</label>
+                        <textarea placeholder="Describe client requirements (rooms, design style, etc.)"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Expected Start Date</label>
+                        <input type="date">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Assigned Designer</label>
+                        <input type="text" placeholder="Designer name">
+                    </div>
+
+                </div>
+
+                <div class="buttons">
+                    <button type="submit" class="btn save-btn">Save Enquiry</button>
+                    <button type="reset" class="btn reset-btn">Reset</button>
+                </div>
+
+                <div class="success" id="successMsg">
+                    ✅ Enquiry saved successfully! (Demo Mode)
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("enquiryForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            document.getElementById("successMsg").style.display = "block";
+        });
+    </script>
+
+</body>
+</html>

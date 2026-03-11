@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Project Tasks & Timeline</title>
+
+<style>
+body { font-family: Arial; background:#f4f6fb; margin:0; }
+.container { padding:20px 30px; }
+.card { background:white; padding:20px; border-radius:10px; box-shadow:0 3px 10px rgba(0,0,0,0.08);}
+table { width:100%; border-collapse:collapse; margin-top:15px; }
+th, td { padding:12px; border-bottom:1px solid #e5e7eb; }
+input, select { padding:6px; }
+.btn { background:#2563eb; color:white; padding:8px 14px; border:none; border-radius:6px; cursor:pointer;}
+.summary { margin-top:20px; font-size:18px; }
+.badge { padding:4px 10px; border-radius:12px; font-size:12px; color:white; }
+.pending { background:#f59e0b; }
+.inprogress { background:#3b82f6; }
+.completed { background:#10b981; }
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div id="header"></div>
+<div class="container">
+<div class="card">
+<div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2 style="margin:0;">🛠 Project Task Planning & Tracking</h2>
+    <button onclick="goBackToOrders()" 
+        style="
+            background:#e5e7eb;
+            border:none;
+            padding:8px 14px;
+            border-radius:6px;
+            cursor:pointer;
+            font-weight:600;
+        ">
+        ← Back to Orders
+    </button>
+</div>
+
+
+<p><strong>Logged in Role:</strong> <span id="userRole"></span></p>
+
+<label><strong>Project Start Date:</strong></label>
+<input type="date" id="startDate" onchange="calculateEndDate()">
+
+<table>
+<thead>
+<tr>
+<th>Task Name</th>
+<th>Assigned To</th>
+<th>Duration (Days)</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="taskTable">
+<tr>
+<td>Design Finalization</td>
+<td><input type="text" placeholder="Designer"></td>
+<td><input type="number" value="5" onchange="calculateEndDate()"></td>
+<td>
+<select class="statusSelect" onchange="updateProgress()">
+<option value="Pending">Pending</option>
+<option value="In Progress">In Progress</option>
+<option value="Completed">Completed</option>
+</select>
+</td>
+<td>-</td>
+</tr>
+
+<tr>
+<td>Material Procurement</td>
+<td><input type="text" placeholder="Procurement"></td>
+<td><input type="number" value="7" onchange="calculateEndDate()"></td>
+<td>
+<select class="statusSelect" onchange="updateProgress()">
+<option value="Pending">Pending</option>
+<option value="In Progress">In Progress</option>
+<option value="Completed">Completed</option>
+</select>
+</td>
+<td>-</td>
+</tr>
+
+<tr>
+<td>Installation</td>
+<td><input type="text" placeholder="Site Team"></td>
+<td><input type="number" value="10" onchange="calculateEndDate()"></td>
+<td>
+<select class="statusSelect" onchange="updateProgress()">
+<option value="Pending">Pending</option>
+<option value="In Progress">In Progress</option>
+<option value="Completed">Completed</option>
+</select>
+</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+
+<br>
+<button class="btn" onclick="addTask()">+ Add New Task</button>
+
+<div class="summary">
+<p><strong>Estimated Project End Date:</strong> 
+<span id="endDate">Select Start Date</span></p>
+
+<p><strong>Project Progress:</strong> 
+<span id="progress">0%</span></p>
+</div>
+
+</div>
+</div>
+
+<script>
+document.getElementById("userRole").innerText = role.toUpperCase();
+
+// 🔒 Restrict status editing for Sales
+if (role === "sales") {
+    document.querySelectorAll(".statusSelect").forEach(select => {
+        select.disabled = true;
+    });
+}
+
+// Calculate End Date Based on Task Duration
+function calculateEndDate() {
+    const startDate = document.getElementById("startDate").value;
+    if (!startDate) return;
+
+    const rows = document.querySelectorAll("#taskTable tr");
+    let totalDays = 0;
+
+    rows.forEach(row => {
+        const daysInput = row.cells[2].querySelector("input");
+        if (daysInput) {
+            totalDays += parseInt(daysInput.value || 0);
+        }
+    });
+
+    let end = new Date(startDate);
+    end.setDate(end.getDate() + totalDays);
+    document.getElementById("endDate").innerText = end.toDateString();
+}
+
+// Add New Task Dynamically
+function addTask() {
+    const table = document.getElementById("taskTable");
+    const row = table.insertRow();
+
+    const statusDisabled = role === "sales" ? "disabled" : "";
+
+    row.innerHTML = `
+        <td><input type="text" placeholder="Task Name"></td>
+        <td><input type="text" placeholder="Assigned To"></td>
+        <td><input type="number" value="3" onchange="calculateEndDate()"></td>
+        <td>
+            <select class="statusSelect" onchange="updateProgress()" ${statusDisabled}>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+            </select>
+        </td>
+        <td>-</td>
+    `;
+}
+
+// Calculate Project Progress %
+function updateProgress() {
+    const statuses = document.querySelectorAll(".statusSelect");
+    let completed = 0;
+
+    statuses.forEach(select => {
+        if (select.value === "Completed") {
+            completed++;
+        }
+    });
+
+    const progress = (completed / statuses.length) * 100;
+    document.getElementById("progress").innerText = progress.toFixed(0) + "%";
+}
+function goBackToOrders() {
+    window.location.href = "orders.html";
+}
+</script>
+<script src="js/common.js"></script>
+</body>
+</html>

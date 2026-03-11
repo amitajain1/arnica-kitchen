@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interior Business Dashboard</title>
+	<link rel="stylesheet" href="css/header.css">
+</head>
+<body>
+	<div id="header"></div>
+    <div class="container">
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="card">
+                <h3>Active Projects</h3>
+                <h2>6</h2>
+            </div>
+            <div class="card">
+                <h3>New Enquiries</h3>
+                <h2>12</h2>
+            </div>
+            <div class="card">
+                <h3>Due Tasks</h3>
+                <h2>4</h2>
+            </div>
+            <div class="card">
+                <h3>Monthly Revenue</h3>
+                <h2>₹8,50,000</h2>
+            </div>
+        </div>
+		<!-- 🔍 Client Search & Order Tracking (NEW SECTION) -->
+<div class="card" style="margin-bottom:25px;">
+    <h2>🔍 Client Search & Order Tracking</h2>
+
+    <div style="display:flex; gap:10px; margin:15px 0; flex-wrap:wrap;">
+        <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Search by Client Name / Mobile / Order ID"
+            style="padding:10px; width:320px; border:1px solid #d1d5db; border-radius:6px;"
+        >
+
+        <button class="btn" onclick="searchClient()">Search</button>
+        <button class="btn" onclick="loadAllClients()">View All Clients</button>
+		<button class="btn admin-only" onclick="goToCreateOrder()">+ Create Order</button>
+    </div>
+
+    <div style="overflow-x:auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Client Name</th>
+                    <th>Mobile</th>
+                    <th>Order ID</th>
+                    <th>Order Status</th>
+                    <th>Order Date</th>
+                    <th>Project Start</th>
+                    <th>Estimated End</th>
+                </tr>
+            </thead>
+            <tbody id="clientResults">
+                <tr>
+                    <td colspan="7" style="text-align:center; padding:15px; color:#6b7280;">
+                        No client data loaded. Click "View All Clients".
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+        <!-- Main Grid -->
+        <div class="grid">
+
+            <!-- Enquiry Table -->
+            <div class="card enquirystatus">
+                <h2 style="margin-bottom: 15px;">Recent Enquiries</h2>
+				
+				<!-- Filters -->
+				<div style="display:flex; gap:10px; margin-bottom:15px; flex-wrap:wrap;">
+					<select id="enquiryStatusFilter" onchange="applyStatusFilters()">
+						<option value="">All Status</option>
+						<option value="New">New</option>
+						<option value="Quotation Sent">Quotation Sent</option>
+						<option value="Closed">Closed</option>
+					</select>
+
+					<select id="enquirySortDate" onchange="applySortByFilters()">
+						<option value="">Sort by Due Date</option>
+						<option value="newest">Newest First</option>
+						<option value="oldest">Oldest First</option>
+					</select>
+				</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Project</th>
+                            <th>Status</th>
+                            <th>Due Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Rahul Sharma</td>
+                            <td>3BHK Full Interior</td>
+                            <td><span class="status new">New</span></td>
+                            <td>25 Feb 2026</td>
+                        </tr>
+                        <tr>
+                            <td>Priya Mehta</td>
+                            <td>Modular Kitchen</td>
+                            <td><span class="status quotation">Quotation Sent</span></td>
+                            <td>24 Feb 2026</td>
+                        </tr>
+                        <tr>
+                            <td>Amit Jain</td>
+                            <td>Office Interior</td>
+                            <td><span class="status new">New</span></td>
+                            <td>28 Feb 2026</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Task Tracker -->
+            <div class="card">
+                <h2 style="margin-bottom: 15px;">Upcoming Tasks & Due Dates</h2>
+
+                <div class="task">
+                    <h4>Site Measurement - Sharma Project</h4>
+                    <p>Assigned: Designer</p>
+                    <p class="due">Due: 23 Feb 2026</p>
+                    <span class="status pending">Pending</span>
+                </div>
+
+                <div class="task">
+                    <h4>Material Purchase - Kitchen</h4>
+                    <p>Assigned: Procurement</p>
+                    <p class="due">Due: 26 Feb 2026</p>
+                    <span class="status inprogress">In Progress</span>
+                </div>
+
+                <div class="task">
+                    <h4>Wardrobe Installation</h4>
+                    <p>Assigned: Site Team</p>
+                    <p class="due">Due: 1 Mar 2026</p>
+                    <span class="status pending">Pending</span>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+<script src="js/common.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

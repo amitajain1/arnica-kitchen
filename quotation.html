@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quotation Generator - Interior CRM</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #111827;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        th {
+            background: #f3f4f6;
+        }
+
+        .btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+        }
+
+        .total-box {
+            text-align: right;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .print-btn {
+            background: #10b981;
+        }
+
+        @media(max-width: 768px){
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="header"></div>
+
+<div class="container">
+
+    <!-- Client Details -->
+    <div class="card">
+        <h2>Client & Project Details</h2>
+        <div class="grid">
+            <div>
+                <label>Client Name</label>
+                <input type="text" id="clientName" placeholder="Enter client name">
+            </div>
+            <div>
+                <label>Phone Number</label>
+                <input type="text" placeholder="Enter phone number">
+            </div>
+            <div>
+                <label>Project Type</label>
+                <select>
+                    <option>Full Home Interior</option>
+                    <option>Modular Kitchen</option>
+                    <option>Wardrobe</option>
+                    <option>Office Interior</option>
+                </select>
+            </div>
+            <div>
+                <label>Site Location</label>
+                <input type="text" placeholder="Enter site address">
+            </div>
+        </div>
+    </div>
+
+    <!-- Quotation Items -->
+    <div class="card">
+        <h2>Quotation Items</h2>
+        <table id="itemTable">
+            <thead>
+                <tr>
+                    <th>Item Name</th>
+                    <th>Category</th>
+                    <th>Qty</th>
+                    <th>Rate (₹)</th>
+                    <th>Total (₹)</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <tr>
+                    <td><input type="text" placeholder="e.g. Modular Kitchen"></td>
+                    <td>
+                        <select>
+                            <option>Kitchen</option>
+                            <option>Wardrobe</option>
+                            <option>False Ceiling</option>
+                            <option>TV Unit</option>
+                        </select>
+                    </td>
+                    <td><input type="number" value="1" oninput="calculateTotals()"></td>
+                    <td><input type="number" value="0" oninput="calculateTotals()"></td>
+                    <td class="rowTotal">0</td>
+                    <td><button class="btn btn-danger" onclick="deleteRow(this)">Delete</button></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button class="btn" onclick="addRow()">+ Add Item</button>
+
+        <div class="total-box">
+            <p>Subtotal: ₹ <span id="subtotal">0</span></p>
+            <p>GST (18%): ₹ <span id="gst">0</span></p>
+            <h3>Grand Total: ₹ <span id="grandTotal">0</span></h3>
+        </div>
+
+        <button class="btn print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+</div>
+
+<script>
+    // Load common header from header.html
+    fetch("header.html")
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById("header").innerHTML = data;
+        })
+        .catch(error => console.error("Header load error:", error));
+function addRow() {
+    const table = document.getElementById("tableBody");
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td><input type="text" placeholder="Item name"></td>
+        <td>
+            <select>
+                <option>Kitchen</option>
+                <option>Wardrobe</option>
+                <option>False Ceiling</option>
+                <option>TV Unit</option>
+            </select>
+        </td>
+        <td><input type="number" value="1" oninput="calculateTotals()"></td>
+        <td><input type="number" value="0" oninput="calculateTotals()"></td>
+        <td class="rowTotal">0</td>
+        <td><button class="btn btn-danger" onclick="deleteRow(this)">Delete</button></td>
+    `;
+    table.appendChild(row);
+}
+
+function deleteRow(button) {
+    button.parentElement.parentElement.remove();
+    calculateTotals();
+}
+
+function calculateTotals() {
+    const rows = document.querySelectorAll("#tableBody tr");
+    let subtotal = 0;
+
+    rows.forEach(row => {
+        const qty = row.cells[2].querySelector("input").value || 0;
+        const rate = row.cells[3].querySelector("input").value || 0;
+        const total = qty * rate;
+        row.querySelector(".rowTotal").innerText = total;
+        subtotal += total;
+    });
+
+    const gst = subtotal * 0.18;
+    const grandTotal = subtotal + gst;
+
+    document.getElementById("subtotal").innerText = subtotal.toFixed(2);
+    document.getElementById("gst").innerText = gst.toFixed(2);
+    document.getElementById("grandTotal").innerText = grandTotal.toFixed(2);
+}
+if (localStorage.getItem("userRole") !== "admin") {
+    alert("Access Denied! Admin Only Page.");
+    window.location.href = "dashboard.html";
+}
+
+</script>
+<script src="js/common.js"></script>
+</body>
+</html>
